@@ -1,0 +1,26 @@
+smartsheet:
+  base_url: https://api.smartsheet.com/2.0
+  integration_source: SmartsheetAccountLoader
+  create_sheet_if_missing: true
+  sheet_name: Account ARR by Geography
+  clean_sheet_before_load: true
+  optimized_row_batches: true
+  batch_size: 400
+
+input:
+  csv_path: mock_data.csv
+  grouping_levels:
+    - state
+    - city
+
+columns:
+  primary: Name
+  level: Level
+  company: Company
+  sector: Sector
+  arr: ARR
+  country: Country
+  state: State
+  city: City
+  postal_code: Postal Code
+  address: Address
